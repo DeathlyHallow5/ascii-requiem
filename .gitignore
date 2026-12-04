@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+requiem_frames/
+/requiem.mp4
+*.7z
+/*.png
