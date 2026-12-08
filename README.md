@@ -158,13 +158,15 @@ git clone https://github.com/DeathlyHallow5/ascii-requiem.git
 cd ascii-requiem
 pip install -r requirements.txt
 
-python requiem.py
-python ember_candle.py
-python crimson_eye.py
-python neon_galaxy.py
-python code_montage.py
-python arachnid.py
+python launch.py
 ```
+
+Введи номер анимации в меню. После закрытия сцены меню появится снова.
+`0` завершает работу. На Windows в меню также доступен оверлей с пауком.
+Чтобы закрыть его, используй `Ctrl+Alt+F12` или запасную комбинацию
+`Ctrl+Alt+F11`, указанную в терминале.
+
+Для дополнительных параметров можно запускать скрипты сцен напрямую.
 
 ### ⌨️ Общие клавиши
 
@@ -204,6 +206,7 @@ python arachnid.py
 Всё векторизовано на **numpy**, без шейдеров и готовой графики.
 
 ```
+launch.py         общее меню запуска
 ascii_engine.py   общий движок: глифы, палитра, свечение, глитч, цикл
 requiem.py        фильм из 7 сцен
 ember_candle.py   свеча и огонь
