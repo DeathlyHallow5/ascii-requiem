@@ -20,6 +20,12 @@ def main():
     animations = ANIMATIONS
     if sys.platform == "win32":
         animations += (("ASCII-паук — оверлей рабочего стола", "arachnid.py", ()),)
+    animations += (
+        ("Лунный лотос", "moonlotus.py", ()),
+        ("Разлом колец", "ascii_studies.py", ("rings",)),
+        ("Мотылёк-фонарь", "ascii_studies.py", ("moth",)),
+        ("Северная спираль", "ascii_studies.py", ("helix",)),
+    )
     choices = {str(number): animation for number, animation in enumerate(animations, 1)}
 
     try:
