@@ -156,7 +156,7 @@ class GlyphRenderer:
         self.scan_surf = pygame.surfarray.make_surface(scan)
 
     def compose(self, dens, color, glow=0.10, chroma=0.0, glitch=0.0, glitch_seed=0,
-                dither=0.6, scanlines=True, surface=None):
+                dither=0.6, scanlines=True, surface=None, background=None):
         """dens (R,C) 0..1, color (R,C,3) 0..1 -> рисует в surface (или возвращает новый)."""
         dens = np.clip(dens, 0, 1)
         color = np.clip(color, 0, 1)
@@ -209,6 +209,8 @@ class GlyphRenderer:
             small = pygame.transform.smoothscale(self.halo_surf, (self.cols // 2, self.rows // 2))
             big = pygame.transform.smoothscale(small, self.size)
             surface.blit(big, (0, 0), special_flags=pygame.BLEND_RGB_ADD)
+        if background is not None:
+            surface.blit(background, (0, 0), special_flags=pygame.BLEND_RGB_ADD)
         if scanlines:
             surface.blit(self.scan_surf, (0, 0), special_flags=pygame.BLEND_RGB_MULT)
         return surface
